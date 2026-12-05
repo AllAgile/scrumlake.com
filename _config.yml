@@ -1,3 +1,10 @@
+url: "https://scrumlake.com"
+
+# Builds /sitemap.xml (supported by GitHub Pages). Pages with "sitemap: false"
+# in their front matter are left out.
+plugins:
+  - jekyll-sitemap
+
 navigation:
   - title: Scrum Lake
     url: /
@@ -15,10 +22,25 @@ legal:
     url: /legal/terms
   - title: Copyright, Licenses and Disclaimer
     url: /legal/agreements
- 
-sales:
-  - title: 7 People
-    url: /7people
 
-workshops:
-  - eventidchk: id/2995791/chk/2198
+# Contact address used for private workshop enquiries and the waitlist.
+contact_email: sales@scrumlake.com
+
+# Ticket Tailor box office, listing every live event.
+box_office_url: https://www.tickettailor.com/events/scrumlake
+
+# Upcoming workshops, sold through Ticket Tailor.
+# Add one entry per workshop. "date" (YYYY-MM-DD) is used to hide workshops that
+# have passed, both when the site is built and in the visitor's browser, so a
+# workshop disappears the day after it runs even without a rebuild. "eventidchk" is the id/.../chk/... part of the
+# Ticket Tailor checkout link. When the list is empty, or every date has passed,
+# the page shows the "notify me" signup instead.
+#
+# Example:
+#   - title: "Scrum Lake: Dive into the Events"
+#     date: 2027-01-20
+#     eventidchk: id/1234567/chk/abcd
+#
+# The last event (id/2995791/chk/2198, set up in September 2023) has been removed
+# because it has passed.
+workshops: []

@@ -1,7 +1,8 @@
 ---
 layout: default
 title: Upcoming Workshops
-description: Scrum Lake - Our Upcoming Scrum Lake Workshops
+description: "Book a two-hour virtual Scrum Lake workshop, get notified of the next public date, or arrange a private Scrum Lake workshop for your team or community of practice."
+seo_title: "Upcoming Scrum Lake workshops and private sessions"
 ---
 
 
@@ -15,29 +16,26 @@ description: Scrum Lake - Our Upcoming Scrum Lake Workshops
   </h2>
 
   <p>
-    Scrum Lake workshops are scheduled every few weeks, each workshop is unique owing to the diversity of attendees and
-    stories from around the World. You and your fellow divers will explore together.
+    Scrum Lake workshops are two-hour virtual sessions. Each workshop is unique owing to the diversity of attendees
+    and stories from around the World. You and your fellow divers will explore together.
   </p>
 
-  <h3>Immerse yourself in a Scrum Lake Workshop, and Dive much Deeper into Scrum</h1>
-  <p>For people interested in Scrum, Scrum Lake is a place to share stories, discuss techniques and take a deeper dive into Scrum theory, practice and reality. Our engaging workshops bring Scrum Masters and coaches from around the world to work together. Together, we deepen our understanding of Scrum through a shared experience.</p>
-  <p>In this two hour virtual workshop, the participants will choose where they want to explore as a group. Do they want to look at individual values and how these manifest? Do they want to dive into how transparency, inspection and adaptation build trust? Do they want to explore how empiricism and Lean thinking combine to form Scrum's DNA?&nbsp; Explore Artifacts, Events or Accountabilities much deeper than you ever thought was possible.&nbsp;Anything is possible in Scrum Lake, the route we take through the lake is decided on by the participants in the workshop, we Explore more deeply together.<br></p>
-  <p>These workshops are for everyone. The only requirement is that you have some involvement with Scrum's application. This can be as a developer, Scrum Master, Product Owner or stakeholder.</p>
+  {% assign today = site.time | date: "%Y-%m-%d" %}
+  {% assign upcoming_count = 0 %}
 
   <div class="card-deck mb-3">
 
     {% for item in site.workshops %}
+    {% assign workshop_date = item.date | date: "%Y-%m-%d" %}
+    {% if item.eventidchk and item.eventidchk != '' %}
+    {% unless item.date and workshop_date < today %}
+    {% assign upcoming_count = upcoming_count | plus: 1 %}
 
-    <div class="card mb-4 box-shadow">
+    <div class="card mb-4 box-shadow workshop-card"{% if item.date %} data-date="{{ workshop_date }}"{% endif %}>
       <div class="card-body">
 
-        {% if item.eventidchk == '' %}
-
-          More Scrum Lake Events Coming Solutions
-
-          <img src="images/scrummarine.png" class="img-fluid" alt="A Scrum Team is like a submarine" />
-
-        {% else %}
+        {% if item.title %}<h3 class="h4">{{ item.title }}</h3>{% endif %}
+        {% if item.date %}<p class="text-muted">{{ item.date | date: "%A %-d %B %Y" }}</p>{% endif %}
 
         <div class="tt-widget">
           <div class="tt-widget-fallback">
@@ -56,46 +54,57 @@ description: Scrum Lake - Our Upcoming Scrum Lake Workshops
             data-inline-bg-fill="false"></script>
         </div>
 
-
-        {% endif %}
-
       </div>
     </div>
 
+    {% endunless %}
+    {% endif %}
     {% endfor %}
 
   </div>
 
-  <div>
+  <div id="notify-me-wrap"{% if upcoming_count > 0 %} class="d-none"{% endif %}>
+    {% include notify-me.html %}
+  </div>
 
-  <h3>Leading Scrum Masters, Coaches and&nbsp;Product Owners&nbsp;from all over&nbsp;the world describe their experience of a Scrum Lake Workshops on <a href="https://www.trustpilot.com/review/scrumlake.com" target="_blank" rel="nofollow noreferrer noopener">TrustPilot</a>:</h1>
-  <p><img src="https://scrumlake.com/images/attendees.png" class="img-fluid" alt="Just a small selection of Happy Scrum Lake participants from previous workshops - Gregory, Ovidiu, Jamie, Marion, Kapil, Richard, Gianni, Tom and Katrin" data-image="8i6anulrrwwb"></p>
-  <h3><a href="https://www.trustpilot.com/reviews/6016e60e679d9701d07e84ab" target="_blank" rel="nofollow noreferrer noopener">Scrum lake is Mind-Expanding</a>&nbsp;-&nbsp;<a href="https://www.linkedin.com/in/gregory-miller-43682429/" target="_blank" rel="nofollow noreferrer noopener">Gregory Miller</a>, Ohio -&nbsp; Coach, Trainer, Speaker and Podcast Host of "The Agile Within Podcast"<br></h1>
-  <p><strong><strong><strong></strong></strong></strong>"Scrum Lake is the best community gathering I’ve ever been to. They are very welcoming to all regardless of your experience. I’d recommend this to anyone looking to grow knowledge and share experiences. The amount of they put into the visuals is truly amazing. It’s also very interactive and not boring at all. You are not talked to but rather invited into the conversation"</p>
-  <h3><a href="https://www.trustpilot.com/reviews/5feba48e755dc1032c06f7d0" target="_blank" rel="nofollow noreferrer noopener">Diving deep!</a>&nbsp;- <a href="https://www.linkedin.com/in/marionbarry/" target="_blank" rel="nofollow noreferrer noopener">Marion Barry</a>, Berlin -&nbsp;CSM® | PSM I | SAFe (5.0)) ⋆ Design Thinker</h2>
-  <p>"Once again, John and Ryan created a wonderful workshop, Scrum Lake, where we examined events within scrum framework and "dived deep". This was the second session I attended in the Scrum Lake series, and each time I am amazed at the visuals, energised by the conversations, and impressed by how John and Ryan create a safe and creative space that allows everyone to be open and have meaningful discussions."</p>
-  <h3><a href="https://www.trustpilot.com/reviews/5fe1c070755dc10b482ae767" rel="nofollow">Ryan and John are very professional facilitators</a>&nbsp;-&nbsp;<a href="https://www.linkedin.com/in/hosnyashry/" target="_blank" rel="nofollow noreferrer noopener">Hosny Ashry</a>,&nbsp;Riyadh - Scrum Master | PSM II and&nbsp;𝗣𝗦𝗣𝗢 𝗜𝗜</h2>
-  <p>"I really enjoy the time with Ryan and John they are professional facilitators and I really appreciate the time and effort they give to the community.<br>I am looking forward to meet them again in another amazing workshop"<br></p>
-  <h3><a href="https://www.trustpilot.com/reviews/5fc348615e693f08f00d9c37" rel="nofollow">Great opportunity to meet experienced SM&nbsp;</a>-&nbsp;<a href="https://www.linkedin.com/in/racostadia/" target="_blank" rel="nofollow noreferrer noopener">Richard Acosta</a>, Paris -&nbsp;Coach, Trainer and Speaker</h2>
-  <p>"Amazing opportunity to meet experienced Scrum Masters that can share anecdotes and ideas on how to unblock familiar impediments within the team or in the organization based on Scrum theory and values and backed up with real experience."<strong><br></strong></p>
+  <script>
+    // Hide workshops whose date has passed since the site was last built,
+    // and show the "notify me" box when none are left.
+    (function () {
+      var d = new Date();
+      var today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      var cards = document.querySelectorAll('.workshop-card');
+      var left = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var date = cards[i].getAttribute('data-date');
+        if (date && date < today) { cards[i].style.display = 'none'; } else { left++; }
+      }
+      if (left === 0) { document.getElementById('notify-me-wrap').classList.remove('d-none'); }
+    })();
+  </script>
+
+  {% include private-workshops.html %}
+
+  <h2 class="h3">Immerse yourself in a Scrum Lake Workshop, and Dive much Deeper into Scrum</h2>
+  <p>For people interested in Scrum, Scrum Lake is a place to share stories, discuss techniques and take a deeper dive into Scrum theory, practice and reality. Our engaging workshops bring Scrum Masters and coaches from around the world to work together. Together, we deepen our understanding of Scrum through a shared experience.</p>
+  <p>In this two hour virtual workshop, the participants will choose where they want to explore as a group. Do they want to look at individual values and how these manifest? Do they want to dive into how transparency, inspection and adaptation build trust? Do they want to explore how empiricism and Lean thinking combine to form Scrum's DNA? Explore Artifacts, Events or Accountabilities much deeper than you ever thought was possible. Anything is possible in Scrum Lake. The route we take through the lake is decided by the participants in the workshop, and we explore more deeply together.</p>
+  <p>These workshops are for everyone. The only requirement is that you have some involvement with Scrum's application. This can be as a developer, Scrum Master, Product Owner or stakeholder.</p>
+
+  <h2 class="h3">What Scrum Masters, coaches and Product Owners say about Scrum Lake</h2>
+  <p><img src="/images/attendees.webp" width="1200" height="407" class="img-fluid" loading="lazy" alt="Just a small selection of Happy Scrum Lake participants from previous workshops - Gregory, Ovidiu, Jamie, Marion, Kapil, Richard, Gianni, Tom and Katrin"></p>
+
+  {% include testimonials.html %}
+
   <hr>
-  <p><h3>What is Scrum Lake?</h3></p>
-  <p>Scrum Lake is a metaphor for the Scrum framework. Our lake is a&nbsp;container for other metaphors such as a submarine and&nbsp;explorers (Scrum Team and Accountabilities), a ship (events), items that represent work or value (artefacts and&nbsp;commitments to), Bedrock (The Values of&nbsp;Commitment, Courage, Focus, Openness and Respect)&nbsp;and the Sedimentary layers (Scrum Theory and Empiricism)&nbsp;plus many more to visualise and help folks to connect more deeply.&nbsp; Our metaphors and images are&nbsp;all carefully crafted to promote discussion of tough concepts. Importantly, these are the metaphors we have designed. Don't like them? Come up with your own and share it with the participants. Metaphors are powerful if they are emotional and personal. Buy into ours, or craft your own!<br></p>
-  <p><h3>What are the workshops all about?</h3></p>
+  <h2 class="h3">What is Scrum Lake?</h2>
+  <p>Scrum Lake is a metaphor for the Scrum framework. Our lake is a container for other metaphors such as a submarine and explorers (Scrum Team and Accountabilities), a ship (events), items that represent work or value (artefacts and commitments to), Bedrock (the Values of Commitment, Courage, Focus, Openness and Respect) and the Sedimentary layers (Scrum Theory and Empiricism), plus many more to visualise and help folks to connect more deeply. Our metaphors and images are all carefully crafted to promote discussion of tough concepts. Importantly, these are the metaphors we have designed. Don't like them? Come up with your own and share it with the participants. Metaphors are powerful if they are emotional and personal. Buy into ours, or craft your own!</p>
+  <h2 class="h3">What are the workshops all about?</h2>
   <p>Using a pre-prepared canvas, you and your fellow explorers will dive into Scrum Lake. In a typical two hour event, you will co-create the journey through the lake as a team, supported by experienced Scrum Masters (Dive Masters) at all times.</p>
-  <p><img src="https://scrumlake.com/images/scrumlakecanvas.png" class="img-fluid" alt="Scrum Lake Co-Creative Canvas" data-image="5i36ot08bm2o"></p>
-  <p>Do you want to investigate how you can make the artefacts in Scrum Lake more transparent? Take a deeper look at Scrum theory? Investigate how poorly defined accountabilities can impact your Scrum Team? How does empiricism flow and come to life building trust&nbsp;and how does it does link into the embodiment of values?&nbsp;These are the kind of questions we explore in Scrum Lake, we exploring them in a human way sharing our stories with each and exploring the reality, and what can be.&nbsp;It's all there... within our shared experience as&nbsp;John and Ryan expertly facilitate the Scrum Lake Workshop.<br></p>
+  <p><img src="/images/scrumlakecanvas.webp" width="1000" height="1010" class="img-fluid" loading="lazy" alt="Scrum Lake Co-Creative Canvas"></p>
+  <p>Do you want to investigate how you can make the artefacts in Scrum Lake more transparent? Take a deeper look at Scrum theory? Investigate how poorly defined accountabilities can impact your Scrum Team? How does empiricism flow and come to life, building trust, and how does it link into the embodiment of values? These are the kind of questions we explore in Scrum Lake. We explore them in a human way, sharing our stories with each other and exploring the reality, and what can be. It's all there, within our shared experience, as John and Ryan expertly facilitate the Scrum Lake Workshop.</p>
   <hr>
-  <p>If you have any&nbsp;Questions? please&nbsp;Drop an email over to sales@scrumlake.com and we'll get back.&nbsp; Alternatively please take a&nbsp;look around our website&nbsp;<a href="https://www.scrumlake.com" target="_blank" rel="nofollow noreferrer noopener">www.scrumlake.com</a></p>
+  <p>Any questions? Please drop an email to <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a> and we'll get back to you.</p>
   <hr>
-  <p><em>The statements made and opinions expressed belong exclusively to the authors and are not necessarily shared by or represent the viewpoint of any official organisation. Scrum Lake does not constitute an endorsement of any product, service or point of view. We make no representations, warranties or assurances of any kind, express or implied, as to the completeness, accuracy, reliability, suitability, availability or currency of the content contained on this website. All images and content contained, unless expressly identified, are the property of its authors and may not be re-produced or re-used with prior written permission.</em></p>
-</div>
-
-
-  <p>
-    Contact <a class="text-muted" href="mailto:sales@scrumlake.com">sales@scrumlake.com</a> if you would like to
-    schedule a private remote facilitated Scrum Lake workshop within you're organisation. Private workshops are perfect
-    for Community of Practice, Groups of Scrum Masters and Coaches, Developers and Leaders.
-  </p>
+  <p><em>The statements made and opinions expressed belong exclusively to the authors and are not necessarily shared by or represent the viewpoint of any official organisation. Scrum Lake does not constitute an endorsement of any product, service or point of view. We make no representations, warranties or assurances of any kind, express or implied, as to the completeness, accuracy, reliability, suitability, availability or currency of the content contained on this website. All images and content contained, unless expressly identified, are the property of its authors and may not be re-produced or re-used without prior written permission.</em></p>
 
 </div>
